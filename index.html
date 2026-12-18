@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>やししま。OFFICIAL WEBSITE</title>
+<meta name="description" content="やししま。公式サイト">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6faf9;
+    --mist:#dceef2;
+    --mist-2:#eef6f4;
+    --ink:#33454f;
+    --deep:#175a7a;
+    --navy:#0e2e42;
+    --leaf:#6dbe7b;
+    --leaf-deep:#3e8f5a;
+    --yamabuki:#e0b84f;
+    --white:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;
+    background:var(--bg);
+    color:var(--ink);
+    overflow-x:hidden;
+    line-height:1.9;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .en{font-family:"Cormorant Garamond",serif}
+
+  /* ---------- loading ---------- */
+  #loader{
+    position:fixed;inset:0;z-index:200;
+    background:linear-gradient(160deg,var(--mist),var(--mist-2) 60%,#e3f0e8);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    animation:loaderOut .9s ease 2.1s forwards;
+  }
+  #loader .l-logo{
+    font-size:clamp(28px,7vw,44px);font-weight:600;color:var(--deep);
+    letter-spacing:.1em;animation:logoSpread 1.6s ease forwards;
+  }
+  #loader .l-sub{
+    font-size:12px;letter-spacing:.55em;color:var(--ink);opacity:0;
+    animation:fadeIn 1s ease .7s forwards;text-indent:.55em;
+  }
+  #loader .l-sprout{width:34px;height:34px;animation:sproutSway 2.4s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes loaderOut{to{opacity:0;visibility:hidden}}
+  @keyframes logoSpread{from{letter-spacing:-.15em;opacity:0}to{letter-spacing:.28em;opacity:1}}
+  @keyframes fadeIn{to{opacity:.75}}
+  @keyframes sproutSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+  /* ---------- menu ---------- */
+  #menuBtn{
+    position:fixed;top:18px;left:18px;z-index:120;
+    width:64px;height:64px;border:none;cursor:pointer;
+    background:var(--deep);color:#fff;
+    border-radius:58% 42% 55% 45% / 48% 55% 45% 52%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    box-shadow:0 8px 24px rgba(23,90,122,.28);
+    animation:blobMorph 7s ease-in-out infinite;
+    transition:background .3s;
+  }
+  #menuBtn:hover{background:var(--leaf-deep)}
+  #menuBtn svg{width:26px;height:12px;overflow:visible}
+  #menuBtn .wave-line{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;
+    transition:transform .45s cubic-bezier(.6,.05,.2,1),opacity .3s;transform-origin:center}
+  #menuBtn .m-label{font-size:9px;letter-spacing:.3em;text-indent:.3em;font-family:"Cormorant Garamond",serif}
+  body.menu-open #menuBtn .wave-line:nth-child(1){transform:translateY(4px) rotate(24deg)}
+  body.menu-open #menuBtn .wave-line:nth-child(2){transform:translateY(-4px) rotate(-24deg)}
+  @keyframes blobMorph{
+    0%,100%{border-radius:58% 42% 55% 45% / 48% 55% 45% 52%}
+    50%{border-radius:45% 55% 42% 58% / 55% 45% 58% 42%}
+  }
+  #menuPanel{
+    position:fixed;top:0;left:0;z-index:110;height:100dvh;width:min(84vw,380px);
+    background:linear-gradient(170deg,rgba(23,90,122,.96),rgba(14,46,66,.97));
+    border-radius:0 46% 54% 0 / 0 8% 8% 0;
+    transform:translateX(-110%);
+    transition:transform .65s cubic-bezier(.7,.05,.2,1);
+    display:flex;flex-direction:column;justify-content:center;
+    padding:90px 44px 44px;color:#eaf4f6;
+  }
+  body.menu-open #menuPanel{transform:translateX(0)}
+  #menuPanel nav{display:flex;flex-direction:column;gap:6px}
+  #menuPanel nav a{
+    font-size:21px;letter-spacing:.14em;padding:10px 4px;
+    border-bottom:1px solid rgba(255,255,255,.14);
+    opacity:0;transform:translateX(-16px);
+    transition:opacity .5s ease,transform .5s ease,color .3s,padding-left .3s;
+  }
+  #menuPanel nav a small{display:block;font-size:11px;letter-spacing:.4em;opacity:.6;font-family:"Cormorant Garamond",serif}
+  #menuPanel nav a:hover{color:#bfe6c9;padding-left:12px}
+  body.menu-open #menuPanel nav a{opacity:1;transform:none}
+  body.menu-open #menuPanel nav a:nth-child(1){transition-delay:.12s}
+  body.menu-open #menuPanel nav a:nth-child(2){transition-delay:.2s}
+  body.menu-open #menuPanel nav a:nth-child(3){transition-delay:.28s}
+  body.menu-open #menuPanel nav a:nth-child(4){transition-delay:.36s}
+  body.menu-open #menuPanel nav a:nth-child(5){transition-delay:.44s}
+  body.menu-open #menuPanel nav a:nth-child(6){transition-delay:.52s}
+  #menuVeil{
+    position:fixed;inset:0;z-index:100;background:rgba(14,46,66,.35);
+    opacity:0;pointer-events:none;transition:opacity .5s;backdrop-filter:blur(2px);
+  }
+  body.menu-open #menuVeil{opacity:1;pointer-events:auto}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;overflow:hidden;
+    background:
+      radial-gradient(ellipse 90% 55% at 78% -5%,rgba(224,184,79,.20),transparent 60%),
+      radial-gradient(ellipse 80% 60% at 8% 108%,rgba(109,190,123,.22),transparent 62%),
+      linear-gradient(175deg,#eaf4f6 0%,var(--mist) 42%,#cfe7ee 74%,#bcdce8 100%);
+  }
+  .caustics{
+    position:absolute;inset:-20%;pointer-events:none;opacity:.5;mix-blend-mode:screen;
+    background:
+      radial-gradient(circle at 22% 30%,rgba(255,255,255,.75) 0 6%,transparent 13%),
+      radial-gradient(circle at 68% 18%,rgba(255,255,255,.6) 0 5%,transparent 12%),
+      radial-gradient(circle at 84% 56%,rgba(255,255,255,.55) 0 7%,transparent 15%),
+      radial-gradient(circle at 38% 72%,rgba(255,255,255,.5) 0 5%,transparent 12%),
+      radial-gradient(circle at 55% 42%,rgba(255,255,255,.45) 0 4%,transparent 10%);
+    animation:causticsDrift 11s ease-in-out infinite alternate;
+  }
+  @keyframes causticsDrift{
+    from{transform:translate(-2.5%,-1.5%) scale(1)}
+    to{transform:translate(2.5%,2%) scale(1.07)}
+  }
+  .light-rays{
+    position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:screen;
+    background:repeating-linear-gradient(102deg,transparent 0 90px,rgba(255,255,255,.5) 118px,transparent 168px);
+    animation:raysSway 9s ease-in-out infinite alternate;
+    transform-origin:top center;
+  }
+  @keyframes raysSway{from{transform:rotate(-1.4deg) translateX(-1%)}to{transform:rotate(1.4deg) translateX(1%)}}
+
+  .bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .bubbles span{
+    position:absolute;bottom:-8vh;border-radius:50%;
+    background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(255,255,255,.18) 55%,rgba(255,255,255,.05));
+    border:1px solid rgba(255,255,255,.55);
+    animation:bubbleRise linear infinite;
+  }
+  @keyframes bubbleRise{
+    0%{transform:translate(0,0) scale(1);opacity:0}
+    8%{opacity:.85}
+    50%{transform:translate(2.2vw,-58vh) scale(1.04)}
+    92%{opacity:.7}
+    100%{transform:translate(-1.6vw,-114vh) scale(1.1);opacity:0}
+  }
+  .leaves{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .leaves span{
+    position:absolute;top:-6vh;width:16px;height:22px;
+    background:linear-gradient(150deg,#9fd8a8,var(--leaf));
+    border-radius:2px 70% 2px 70%;
+    opacity:.75;animation:leafFall linear infinite;
+  }
+  .leaves span.gold{background:linear-gradient(150deg,#f0d488,var(--yamabuki))}
+  @keyframes leafFall{
+    0%{transform:translate(0,0) rotate(0deg);opacity:0}
+    10%{opacity:.8}
+    50%{transform:translate(4vw,54vh) rotate(200deg)}
+    90%{opacity:.65}
+    100%{transform:translate(-2vw,112vh) rotate(390deg);opacity:0}
+  }
+
+  .hero-inner{
+    position:relative;z-index:3;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:96px 22px 150px;text-align:center;
+  }
+  .hero-visual{
+    position:relative;width:min(74vw,380px);aspect-ratio:4/5;
+    border-radius:190px 190px 26px 26px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.8);
+    box-shadow:0 30px 70px rgba(23,90,122,.30),inset 0 0 0 8px rgba(255,255,255,.35);
+    background:linear-gradient(180deg,#fdf6dd 0%,#d9eedd 34%,#a8d3c8 62%,#5f9db4 100%);
+    animation:heroFloat 6.5s ease-in-out infinite;
+  }
+  @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .hero-visual .sun{
+    position:absolute;top:11%;left:50%;width:86px;height:86px;margin-left:-43px;border-radius:50%;
+    background:radial-gradient(circle,#fff8dc,#f3d67c 68%,rgba(243,214,124,0));
+    animation:sunPulse 5s ease-in-out infinite;
+  }
+  @keyframes sunPulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.1);opacity:1}}
+  .hero-visual .hill{position:absolute;left:-18%;right:-18%;border-radius:50%}
+  .hero-visual .hill.a{bottom:-26%;height:56%;background:linear-gradient(180deg,#8fc79a,#4d8f66);animation:hillSway 8s ease-in-out infinite alternate}
+  .hero-visual .hill.b{bottom:-34%;height:58%;background:linear-gradient(180deg,#5d9db4,#2c6b8c);opacity:.9;animation:hillSway 10s ease-in-out infinite alternate-reverse}
+  @keyframes hillSway{from{transform:translateX(-1.6%)}to{transform:translateX(1.6%)}}
+  .hero-visual .sprout{
+    position:absolute;bottom:19%;left:50%;width:64px;height:64px;margin-left:-32px;
+    transform-origin:50% 100%;animation:sproutSway 3.6s ease-in-out infinite;
+    filter:drop-shadow(0 6px 10px rgba(14,46,66,.25));
+  }
+  .hero-visual .visual-note{
+    position:absolute;left:0;right:0;bottom:14px;text-align:center;
+    font-size:11px;letter-spacing:.42em;text-indent:.42em;color:rgba(255,255,255,.92);
+    font-family:"Cormorant Garamond",serif;
+  }
+  .hero-logo{margin-top:38px;color:var(--navy)}
+  .hero-logo .name{
+    font-size:clamp(40px,10.5vw,72px);font-weight:600;line-height:1.25;
+    letter-spacing:.14em;text-indent:.14em;
+    animation:logoSpread 1.8s ease .25s both;
+  }
+  .hero-logo .sub{
+    margin-top:8px;font-size:clamp(11px,3vw,14px);letter-spacing:.62em;text-indent:.62em;
+    color:var(--deep);opacity:0;animation:fadeIn 1.2s ease 1.15s forwards;
+  }
+  .hero-logo .rule{
+    width:0;height:1px;margin:20px auto 0;
+    background:linear-gradient(90deg,transparent,var(--leaf-deep),transparent);
+    animation:ruleGrow 1.6s ease 1.35s forwards;
+  }
+  @keyframes ruleGrow{to{width:min(300px,62vw)}}
+  .scroll-hint{
+    position:absolute;left:50%;bottom:118px;transform:translateX(-50%);z-index:4;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    font-size:10px;letter-spacing:.5em;text-indent:.5em;color:var(--deep);
+    font-family:"Cormorant Garamond",serif;opacity:.85;
+  }
+  .scroll-hint::after{
+    content:"";width:1px;height:44px;
+    background:linear-gradient(180deg,var(--deep),transparent);
+    animation:scrollLine 2.2s ease-in-out infinite;transform-origin:top;
+  }
+  @keyframes scrollLine{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+</style>
+<style>
+  /* ---------- waves ---------- */
+  .wave-wrap{position:relative;line-height:0;overflow:hidden}
+  .wave-wrap svg{display:block;width:200%;height:74px;animation:waveSlide 9s linear infinite}
+  .wave-wrap.slow svg{animation-duration:15s;animation-direction:reverse}
+  @keyframes waveSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .wave-to-bg{background:#bcdce8}
+  .wave-to-bg path{fill:var(--bg)}
+  .wave-to-navy{background:var(--bg)}
+  .wave-to-navy path{fill:var(--navy)}
+  .wave-to-light{background:var(--navy)}
+  .wave-to-light path{fill:var(--bg)}
+
+  /* ---------- sections ---------- */
+  section{position:relative}
+  .section-inner{max-width:1060px;margin:0 auto;padding:26px 22px 96px;position:relative;z-index:2}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(26px,6vw,38px);font-weight:600;letter-spacing:.22em;color:var(--deep)}
+  .sec-head .en{font-size:13px;letter-spacing:.5em;color:var(--leaf-deep)}
+  .sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(23,90,122,.4),transparent)}
+  .v-label{
+    position:absolute;top:70px;left:10px;z-index:2;
+    writing-mode:vertical-rl;font-size:11px;letter-spacing:.55em;
+    color:rgba(23,90,122,.55);font-family:"Cormorant Garamond",serif;
+  }
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+  /* ---------- topics ---------- */
+  #topics{background:var(--bg)}
+  .topics-card{
+    background:var(--white);border-radius:30px;
+    box-shadow:0 24px 60px rgba(23,90,122,.14);
+    padding:clamp(24px,5vw,44px);
+    margin-top:-64px;position:relative;z-index:5;
+    border:1px solid rgba(220,238,242,.9);
+  }
+  .topics-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .topic-banner{
+    border-radius:20px;overflow:hidden;position:relative;aspect-ratio:16/10;
+    display:flex;align-items:flex-end;padding:18px;color:#fff;
+    transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;
+  }
+  .topic-banner:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 18px 38px rgba(23,90,122,.28)}
+  .topic-banner.a{background:linear-gradient(140deg,#7fb8c9,var(--deep) 70%)}
+  .topic-banner.b{background:linear-gradient(140deg,#a8d8ae,var(--leaf-deep) 72%)}
+  .topic-banner::before{
+    content:"";position:absolute;inset:-30%;
+    background:radial-gradient(circle at 78% 16%,rgba(255,255,255,.55),transparent 42%);
+    animation:causticsDrift 8s ease-in-out infinite alternate;
+  }
+  .topic-banner .t-date{position:relative;font-size:11px;letter-spacing:.34em;font-family:"Cormorant Garamond",serif;opacity:.9}
+  .topic-banner .t-title{position:relative;font-size:clamp(15px,3.6vw,19px);letter-spacing:.12em;line-height:1.6}
+  .topics-list{margin-top:26px;display:flex;flex-direction:column}
+  .topics-list a{
+    display:flex;gap:20px;align-items:baseline;padding:14px 6px;
+    border-bottom:1px dashed rgba(23,90,122,.25);
+    transition:padding-left .3s,color .3s;
+  }
+  .topics-list a:hover{padding-left:16px;color:var(--deep)}
+  .topics-list time{font-size:12px;letter-spacing:.2em;color:var(--leaf-deep);white-space:nowrap;font-family:"Cormorant Garamond",serif}
+
+  /* ---------- giant title + carousel ---------- */
+  .giant{
+    position:absolute;top:6px;left:0;z-index:0;pointer-events:none;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(96px,24vw,230px);line-height:1;letter-spacing:.04em;
+    color:transparent;-webkit-text-stroke:1px rgba(23,90,122,.20);
+    white-space:nowrap;animation:giantFlow 46s linear infinite;
+  }
+  @keyframes giantFlow{from{transform:translateX(2%)}to{transform:translateX(-46%)}}
+  .carousel{
+    display:flex;gap:22px;overflow-x:auto;padding:26px 6px 34px;
+    scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .carousel::-webkit-scrollbar{display:none}
+  .card{
+    flex:0 0 min(72vw,300px);scroll-snap-align:center;
+    background:var(--white);border-radius:18px;padding:14px 14px 18px;position:relative;
+    box-shadow:0 18px 44px rgba(23,90,122,.16);
+    transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;
+  }
+  .card:nth-child(odd){transform:rotate(-1.3deg)}
+  .card:nth-child(even){transform:rotate(1.2deg) translateY(10px)}
+  .card:hover{transform:rotate(0) translateY(-10px) scale(1.02);box-shadow:0 28px 56px rgba(23,90,122,.26)}
+  .card::before{
+    content:"";position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;
+    background:rgba(220,238,242,.85);border-left:1px dashed rgba(23,90,122,.3);border-right:1px dashed rgba(23,90,122,.3);
+    transform:rotate(-2deg);border-radius:2px;z-index:2;
+  }
+  .card .art{border-radius:12px;aspect-ratio:4/5;position:relative;overflow:hidden}
+  .card .art::after{
+    content:"";position:absolute;inset:-25%;
+    background:radial-gradient(circle at 72% 14%,rgba(255,255,255,.6),transparent 44%);
+    animation:causticsDrift 9s ease-in-out infinite alternate;
+  }
+  .art.g1{background:linear-gradient(165deg,#fdf0c8,#a8d8ae 48%,#4d8f66)}
+  .art.g2{background:linear-gradient(165deg,#d6eef6,#7fb8c9 52%,#175a7a)}
+  .art.g3{background:linear-gradient(165deg,#e8f3e2,#9fd8a8 45%,#2c6b8c)}
+  .art.g4{background:linear-gradient(165deg,#fdeecb,#e8c97a 40%,#7fb8c9)}
+  .art.g5{background:linear-gradient(165deg,#dceef2,#5f9db4 55%,#0e2e42)}
+  .art.g6{background:linear-gradient(165deg,#f3e9f0,#b8d8c9 50%,#3e8f5a)}
+  .card figcaption{padding:14px 6px 0;text-align:center}
+  .card .c-title{font-size:16px;letter-spacing:.16em;color:var(--navy)}
+  .card .c-sub{font-size:11px;letter-spacing:.34em;color:var(--leaf-deep);font-family:"Cormorant Garamond",serif}
+  .more-btn{
+    display:inline-flex;align-items:center;gap:14px;
+    margin:8px auto 0;padding:13px 38px;border-radius:999px;
+    border:1px solid var(--deep);color:var(--deep);letter-spacing:.34em;text-indent:.1em;
+    font-size:13px;background:rgba(255,255,255,.6);
+    transition:background .35s,color .35s,transform .35s,letter-spacing .35s;
+  }
+  .more-btn:hover{background:var(--deep);color:#fff;transform:translateY(-3px);letter-spacing:.44em}
+  .more-wrap{text-align:center}
+
+  /* ---------- gallery (dark) ---------- */
+  #gallery{background:linear-gradient(180deg,var(--navy),#123a52 55%,var(--navy));color:#e6f2f4;overflow:hidden}
+  #gallery .sec-head h2{color:#eaf6f8}
+  #gallery .sec-head .en{color:#9fd8a8}
+  #gallery .sec-head::after{background:linear-gradient(90deg,rgba(255,255,255,.45),transparent)}
+  #gallery .giant{-webkit-text-stroke:1px rgba(255,255,255,.16)}
+  #gallery .v-label{color:rgba(255,255,255,.45)}
+  #gallery .card{background:#f4faf9}
+  #gallery .more-btn{border-color:#bfe6c9;color:#d9f2df;background:rgba(255,255,255,.06)}
+  #gallery .more-btn:hover{background:var(--leaf-deep);color:#fff}
+  .gallery-bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .gallery-bubbles span{
+    position:absolute;bottom:-8vh;border-radius:50%;
+    background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.9),rgba(255,255,255,.12) 58%);
+    border:1px solid rgba(255,255,255,.4);animation:bubbleRise linear infinite;
+  }
+
+  /* ---------- profile / contact ---------- */
+  .profile-box{
+    display:grid;grid-template-columns:180px 1fr;gap:clamp(24px,5vw,52px);align-items:center;
+    background:linear-gradient(150deg,var(--white),var(--mist-2));
+    border:1px solid rgba(220,238,242,.9);border-radius:30px;
+    padding:clamp(26px,5vw,48px);box-shadow:0 24px 60px rgba(23,90,122,.12);
+  }
+  .profile-icon{
+    width:180px;height:180px;border-radius:50%;margin:0 auto;position:relative;overflow:hidden;
+    background:radial-gradient(circle at 50% 32%,#fdf6dd,#a8d8ae 58%,#2c6b8c);
+    border:6px solid #fff;box-shadow:0 16px 40px rgba(23,90,122,.25);
+    animation:heroFloat 6s ease-in-out infinite;
+  }
+  .profile-icon::after{
+    content:"icon";position:absolute;inset:auto 0 26px;text-align:center;
+    font-size:11px;letter-spacing:.5em;text-indent:.5em;color:rgba(255,255,255,.95);
+    font-family:"Cormorant Garamond",serif;
+  }
+  .profile-box h3{font-size:26px;letter-spacing:.24em;color:var(--navy);margin-bottom:4px}
+  .profile-box .p-en{font-size:12px;letter-spacing:.5em;color:var(--leaf-deep);margin-bottom:16px;font-family:"Cormorant Garamond",serif}
+  .sns-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .sns-row a{
+    padding:9px 24px;border-radius:999px;border:1px solid rgba(23,90,122,.45);
+    font-size:13px;letter-spacing:.24em;color:var(--deep);background:#fff;
+    transition:background .3s,color .3s,transform .3s;
+  }
+  .sns-row a:hover{background:var(--leaf-deep);border-color:var(--leaf-deep);color:#fff;transform:translateY(-3px) rotate(-1deg)}
+
+  footer{
+    background:var(--navy);color:#cfe4ea;text-align:center;
+    padding:64px 22px 46px;position:relative;overflow:hidden;
+  }
+  footer .f-logo{font-size:26px;letter-spacing:.3em;text-indent:.3em;color:#fff}
+  footer .f-sub{font-size:10px;letter-spacing:.6em;text-indent:.6em;opacity:.7;margin:8px 0 30px;font-family:"Cormorant Garamond",serif}
+  footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px;margin-bottom:34px}
+  footer nav a{font-size:13px;letter-spacing:.3em;transition:color .3s}
+  footer nav a:hover{color:#9fd8a8}
+  footer .copy{font-size:11px;letter-spacing:.24em;opacity:.6}
+  #toTop{
+    position:fixed;right:18px;bottom:18px;z-index:90;width:54px;height:54px;border:none;cursor:pointer;
+    border-radius:50%;background:rgba(255,255,255,.88);color:var(--deep);font-size:18px;
+    box-shadow:0 10px 28px rgba(23,90,122,.25);
+    opacity:0;pointer-events:none;transform:translateY(14px);
+    transition:opacity .4s,transform .4s;animation:heroFloat 5s ease-in-out infinite;
+  }
+  #toTop.show{opacity:1;pointer-events:auto;transform:none}
+
+  @media (max-width:640px){
+    .topics-grid{grid-template-columns:1fr}
+    .profile-box{grid-template-columns:1fr;text-align:center}
+    .sns-row{justify-content:center}
+    .v-label{display:none}
+    .hero-inner{padding-bottom:170px}
+    .scroll-hint{bottom:132px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    #loader{display:none}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <svg class="l-sprout" viewBox="0 0 48 48"><path d="M24 44 V26" stroke="#3e8f5a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M24 28 C14 28 8 20 8 10 C18 10 24 17 24 28Z" fill="#6dbe7b"/><path d="M24 24 C24 14 30 7 40 6 C40 16 34 24 24 24Z" fill="#9fd8a8"/></svg>
+  <div class="l-logo">やししま。</div>
+  <div class="l-sub">OFFICIAL WEBSITE</div>
+</div>
+
+<button id="menuBtn" aria-label="メニューを開く">
+  <svg viewBox="0 0 26 12"><path class="wave-line" d="M1 3 Q7 0 13 3 T25 3"/><path class="wave-line" d="M1 9 Q7 6 13 9 T25 9"/></svg>
+  <span class="m-label">menu</span>
+</button>
+<div id="menuVeil"></div>
+<aside id="menuPanel">
+  <nav>
+    <a href="#top">トップ<small>TOP</small></a>
+    <a href="#topics">お知らせ<small>TOPICS</small></a>
+    <a href="#works">作品<small>WORKS</small></a>
+    <a href="#gallery">ギャラリー<small>GALLERY</small></a>
+    <a href="#profile">プロフィール<small>PROFILE</small></a>
+    <a href="#contact">リンク<small>LINKS</small></a>
+  </nav>
+</aside>
+
+<header class="hero" id="top">
+  <div class="caustics"></div>
+  <div class="light-rays"></div>
+  <div class="bubbles" aria-hidden="true"></div>
+  <div class="leaves" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-visual" role="img" aria-label="メインイラスト（差し替え予定）">
+      <div class="sun"></div>
+      <div class="hill a"></div>
+      <div class="hill b"></div>
+      <svg class="sprout" viewBox="0 0 48 48"><path d="M24 46 V26" stroke="#2f6b45" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M24 28 C14 28 8 20 8 10 C18 10 24 17 24 28Z" fill="#57a96e"/><path d="M24 24 C24 14 30 7 40 6 C40 16 34 24 24 24Z" fill="#8fd09a"/></svg>
+      <div class="visual-note">MAIN VISUAL</div>
+    </div>
+    <div class="hero-logo">
+      <div class="name">やししま。</div>
+      <div class="sub">OFFICIAL WEBSITE</div>
+      <div class="rule"></div>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</header>
+
+<div class="wave-wrap wave-to-bg" aria-hidden="true">
+  <svg viewBox="0 0 1200 74" preserveAspectRatio="none"><path d="M0,40 C150,80 300,4 450,36 C600,68 750,10 900,38 C1050,66 1150,30 1200,40 L1200,74 L0,74 Z M1200,40 C1350,80 1500,4 1650,36 C1800,68 1950,10 2100,38 C2250,66 2350,30 2400,40 L2400,74 L1200,74 Z" transform="translate(0,0) scale(0.5,1)"/></svg>
+</div>
+
+<section id="topics">
+  <div class="section-inner">
+    <div class="topics-card reveal">
+      <div class="sec-head"><h2>お知らせ</h2><span class="en">TOPICS</span></div>
+      <div class="topics-grid">
+        <a class="topic-banner a" href="#topics"><span><span class="t-date">2026.12.18</span><br><span class="t-title">公式サイトを開きました</span></span></a>
+        <a class="topic-banner b" href="#gallery"><span><span class="t-date">GALLERY</span><br><span class="t-title">新しい絵をのせていきます</span></span></a>
+      </div>
+      <div class="topics-list">
+        <a href="#topics"><time>2026.12.18</time><span>やししま。OFFICIAL WEBSITE を公開しました</span></a>
+        <a href="#works"><time>WORKS</time><span>作品ページを準備中です</span></a>
+        <a href="#profile"><time>PROFILE</time><span>プロフィールを更新しました</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="giant" aria-hidden="true">Works Works Works</div>
+  <div class="v-label">WORKS *</div>
+  <div class="section-inner">
+    <div class="sec-head reveal"><h2>作品</h2><span class="en">WORKS</span></div>
+    <div class="carousel reveal d1" id="worksCarousel"></div>
+    <div class="more-wrap reveal d2"><a class="more-btn" href="#works">VIEW MORE <span aria-hidden="true">&gt;&gt;</span></a></div>
+  </div>
+</section>
+
+<div class="wave-wrap wave-to-navy slow" aria-hidden="true">
+  <svg viewBox="0 0 1200 74" preserveAspectRatio="none"><path d="M0,36 C150,4 300,72 450,40 C600,8 750,66 900,34 C1050,6 1150,44 1200,36 L1200,74 L0,74 Z M1200,36 C1350,4 1500,72 1650,40 C1800,8 1950,66 2100,34 C2250,6 2350,44 2400,36 L2400,74 L1200,74 Z" transform="scale(0.5,1)"/></svg>
+</div>
+
+<section id="gallery">
+  <div class="gallery-bubbles" aria-hidden="true"></div>
+  <div class="giant" aria-hidden="true">Gallery Gallery Gallery</div>
+  <div class="v-label">GALLERY *</div>
+  <div class="section-inner">
+    <div class="sec-head reveal"><h2>ギャラリー</h2><span class="en">GALLERY</span></div>
+    <div class="carousel reveal d1" id="galleryCarousel"></div>
+    <div class="more-wrap reveal d2"><a class="more-btn" href="#gallery">VIEW MORE <span aria-hidden="true">&gt;&gt;</span></a></div>
+  </div>
+</section>
+
+<div class="wave-wrap wave-to-light" aria-hidden="true">
+  <svg viewBox="0 0 1200 74" preserveAspectRatio="none"><path d="M0,40 C150,80 300,4 450,36 C600,68 750,10 900,38 C1050,66 1150,30 1200,40 L1200,74 L0,74 Z M1200,40 C1350,80 1500,4 1650,36 C1800,68 1950,10 2100,38 C2250,66 2350,30 2400,40 L2400,74 L1200,74 Z" transform="scale(0.5,1)"/></svg>
+</div>
+
+<section id="profile">
+  <div class="section-inner">
+    <div class="sec-head reveal"><h2>プロフィール</h2><span class="en">PROFILE</span></div>
+    <div class="profile-box reveal d1" id="contact">
+      <div class="profile-icon" role="img" aria-label="アイコン（差し替え予定）"></div>
+      <div>
+        <h3>やししま。</h3>
+        <div class="p-en">YASISIMA</div>
+        <p>絵を描いています。<br>ここは、やししま。の公式サイトです。作品やお知らせをのせていきます。</p>
+        <div class="sns-row">
+          <a href="https://x.com/yasisima_o" target="_blank" rel="noopener">X（Twitter）</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">やししま。</div>
+  <div class="f-sub">OFFICIAL WEBSITE</div>
+  <nav>
+    <a href="#top">トップ</a><a href="#topics">お知らせ</a><a href="#works">作品</a>
+    <a href="#gallery">ギャラリー</a><a href="#profile">プロフィール</a>
+  </nav>
+  <div class="copy">&copy; yasisima.</div>
+</footer>
+
+<button id="toTop" aria-label="トップへ戻る">↑</button>
+
+<script>
+  // bubbles & leaves (generated so the HTML stays small)
+  function scatter(container, count, make){
+    if(!container) return;
+    for(var i=0;i<count;i++){ container.appendChild(make(i)); }
+  }
+  function bubble(){
+    var s=document.createElement('span');
+    var size=6+Math.random()*26;
+    s.style.width=size+'px'; s.style.height=size+'px';
+    s.style.left=(Math.random()*96)+'%';
+    s.style.animationDuration=(9+Math.random()*10)+'s';
+    s.style.animationDelay=(-Math.random()*14)+'s';
+    return s;
+  }
+  scatter(document.querySelector('.bubbles'), 22, bubble);
+  scatter(document.querySelector('.gallery-bubbles'), 18, bubble);
+  scatter(document.querySelector('.leaves'), 12, function(i){
+    var s=document.createElement('span');
+    if(i%4===3) s.className='gold';
+    var w=10+Math.random()*12;
+    s.style.width=w+'px'; s.style.height=(w*1.35)+'px';
+    s.style.left=(Math.random()*96)+'%';
+    s.style.animationDuration=(13+Math.random()*12)+'s';
+    s.style.animationDelay=(-Math.random()*18)+'s';
+    return s;
+  });
+
+  // placeholder cards
+  function cards(el, label){
+    if(!el) return;
+    var grads=['g1','g2','g3','g4','g5','g6'];
+    for(var i=0;i<6;i++){
+      var f=document.createElement('figure'); f.className='card';
+      f.innerHTML='<div class="art '+grads[i]+'"></div><figcaption>'+
+        '<div class="c-title">'+label+' '+(i+1)+'</div>'+
+        '<div class="c-sub">COMING SOON</div></figcaption>';
+      el.appendChild(f);
+    }
+  }
+  cards(document.getElementById('worksCarousel'),'作品');
+  cards(document.getElementById('galleryCarousel'),'イラスト');
+
+  // menu
+  var btn=document.getElementById('menuBtn');
+  function closeMenu(){ document.body.classList.remove('menu-open'); btn.setAttribute('aria-label','メニューを開く'); }
+  btn.addEventListener('click',function(){
+    var open=document.body.classList.toggle('menu-open');
+    btn.setAttribute('aria-label', open?'メニューを閉じる':'メニューを開く');
+  });
+  document.getElementById('menuVeil').addEventListener('click',closeMenu);
+  document.querySelectorAll('#menuPanel a').forEach(function(a){ a.addEventListener('click',closeMenu); });
+
+  // scroll reveal
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.16});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // back to top
+  var toTop=document.getElementById('toTop');
+  addEventListener('scroll',function(){ toTop.classList.toggle('show', scrollY>600); },{passive:true});
+  toTop.addEventListener('click',function(){ scrollTo({top:0,behavior:'smooth'}); });
+</script>
+</body>
+</html>
