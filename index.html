@@ -524,6 +524,83 @@
     animation:planktonGlow 5s ease-in-out infinite alternate}
   @keyframes planktonGlow{from{opacity:.35}to{opacity:.85}}
 </style>
+
+<style>
+  /* ---------- submarine profile ---------- */
+  .submarine{position:relative;max-width:680px;margin:64px auto 10px;
+    animation:subBob 6.5s ease-in-out infinite}
+  @keyframes subBob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-13px) rotate(.7deg)}}
+  .sub-hull{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(16px,4vw,34px);
+    padding:clamp(26px,5vw,42px) clamp(30px,7vw,64px);
+    background:linear-gradient(180deg,#f6dc8d,#e8b84b 46%,#cf9432 100%);
+    border-radius:999px;
+    box-shadow:inset 0 -18px 30px rgba(146,96,20,.35),inset 0 14px 24px rgba(255,255,255,.5),
+      0 26px 50px rgba(0,0,0,.4)}
+  .sub-hull::before{content:"";position:absolute;inset:12px;border:2px dashed rgba(122,79,16,.35);
+    border-radius:999px;pointer-events:none}
+  .sub-tower{position:absolute;z-index:1;top:-44px;left:24%;width:118px;height:62px;
+    background:linear-gradient(180deg,#f0cd6e,#d9a63c);border-radius:26px 26px 8px 8px;
+    box-shadow:inset 0 -10px 16px rgba(146,96,20,.3)}
+  .periscope{position:absolute;top:-46px;left:44px;width:13px;height:52px;background:#8a623d;border-radius:6px}
+  .periscope span{position:absolute;top:0;left:0;width:38px;height:15px;background:#8a623d;border-radius:7px}
+  .periscope span::after{content:"";position:absolute;right:3px;top:3px;width:9px;height:9px;
+    border-radius:50%;background:#bfe6ec;box-shadow:0 0 8px rgba(191,230,201,.9)}
+  .sub-tail{position:absolute;z-index:1;left:-34px;top:50%;width:44px;height:96px;transform:translateY(-50%);
+    background:linear-gradient(180deg,#e8b84b,#c98f2e);
+    clip-path:polygon(100% 32%,100% 68%,18% 100%,18% 0)}
+  .propeller{position:absolute;left:-26px;top:50%;width:14px;height:104px;transform:translateY(-50%);
+    animation:propSpin 1.15s linear infinite;transform-origin:center}
+  .propeller i{position:absolute;left:0;top:50%;width:14px;height:48px;margin-top:-48px;
+    background:rgba(191,230,201,.85);border-radius:50% 50% 50% 50%/62% 62% 38% 38%}
+  .propeller i:nth-child(2){transform:rotate(120deg);transform-origin:50% 100%}
+  .propeller i:nth-child(3){transform:rotate(240deg);transform-origin:50% 100%}
+  @keyframes propSpin{from{transform:translateY(-50%) rotate(0)}to{transform:translateY(-50%) rotate(360deg)}}
+  .sub-beam{position:absolute;z-index:0;right:-130px;top:44%;width:190px;height:120px;
+    background:linear-gradient(90deg,rgba(246,220,141,.4),transparent 78%);
+    clip-path:polygon(0 42%,100% 0,100% 100%,0 58%);
+    animation:beamGlow 4s ease-in-out infinite alternate;pointer-events:none}
+  @keyframes beamGlow{from{opacity:.45}to{opacity:.95}}
+  .porthole{flex:none;border-radius:50%;position:relative;
+    background:radial-gradient(circle at 36% 30%,#eaf7f5,#9fd3de 55%,#4d94ae);
+    border:9px solid #8a623d;
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),0 6px 14px rgba(122,79,16,.35)}
+  .porthole.cat-window{width:clamp(128px,32vw,176px);height:clamp(128px,32vw,176px);overflow:hidden}
+  .porthole.small{position:absolute;width:44px;height:44px;border-width:6px}
+  .porthole.ph1{right:26px;top:24px}
+  .porthole.ph2{right:78px;bottom:20px;width:32px;height:32px}
+  .kurosuke{position:absolute;left:50%;bottom:-16%;width:112%;transform:translateX(-50%);
+    animation:catPeek 5.2s ease-in-out infinite}
+  @keyframes catPeek{0%,100%{transform:translateX(-50%) translateY(4%) rotate(-1.6deg)}
+    50%{transform:translateX(-50%) translateY(-2%) rotate(1.6deg)}}
+  .cat-face,.cat-ear,.cat-paw{fill:#23272e}
+  .cat-ear-in{fill:#e8a7b8}
+  .cat-eyes ellipse{fill:#f6dc8d}
+  .cat-eyes .eye-shine{fill:#fff}
+  .cat-nose{fill:#e88ca0}
+  .cat-mouth{stroke:#f2e9ec;stroke-width:3;stroke-linecap:round}
+  .cat-whiskers path{stroke:rgba(255,255,255,.85);stroke-width:3;stroke-linecap:round}
+  .paw-line{stroke:rgba(255,255,255,.5);stroke-width:2.6;stroke-linecap:round}
+  .sub-text{position:relative;z-index:2;min-width:0}
+  .sub-text h3{font-size:clamp(26px,5.4vw,36px);letter-spacing:.14em;color:#4a3410;margin:0}
+  .sub-text .p-en{font-family:"Cormorant Infant",serif;letter-spacing:.42em;font-size:13px;
+    color:#7a4f10;margin:4px 0 12px}
+  .sub-text p{color:#5a4218;font-size:14.5px;line-height:2;margin:0 0 16px}
+  .sub-text .sns-row a{background:rgba(255,255,255,.75);color:#4a3410;border-color:rgba(122,79,16,.4)}
+  .sub-bubbles span{position:absolute;bottom:6px;border-radius:50%;z-index:3;pointer-events:none;
+    background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95),rgba(255,255,255,.15) 60%);
+    animation:subBubble 4.4s ease-in infinite}
+  .sub-bubbles span:nth-child(1){left:-8px;width:16px;height:16px}
+  .sub-bubbles span:nth-child(2){left:14px;width:10px;height:10px;animation-delay:1.3s}
+  .sub-bubbles span:nth-child(3){left:-22px;width:12px;height:12px;animation-delay:2.4s}
+  .sub-bubbles span:nth-child(4){left:4px;width:8px;height:8px;animation-delay:3.2s}
+  @keyframes subBubble{0%{transform:translateY(0);opacity:0}18%{opacity:.95}
+    100%{transform:translateY(-150px) translateX(-16px);opacity:0}}
+  @media (max-width:560px){
+    .sub-hull{border-radius:120px;padding:34px 26px 40px}
+    .porthole.small{display:none}
+    .sub-beam{right:-70px;width:120px}
+  }
+</style>
 </head>
 <body>
 
@@ -654,16 +731,49 @@
 <section id="profile">
   <div class="section-inner">
     <div class="sec-head reveal"><h2>プロフィール</h2><span class="en">PROFILE</span></div>
-    <div class="profile-box reveal d1" id="contact">
-      <div class="profile-icon" role="img" aria-label="アイコン（差し替え予定）"></div>
-      <div>
-        <h3>やししま。</h3>
-        <div class="p-en">YASISIMA</div>
-        <p>絵を描いています。<br>ここは、やししま。の公式サイトです。作品やお知らせをのせていきます。</p>
-        <div class="sns-row">
-          <a href="https://x.com/yasisima_o" target="_blank" rel="noopener">X（Twitter）</a>
-        </div>
+    <div class="submarine reveal d1" id="contact">
+      <div class="sub-beam" aria-hidden="true"></div>
+      <div class="sub-tower" aria-hidden="true">
+        <div class="periscope"><span></span></div>
       </div>
+      <div class="sub-tail" aria-hidden="true"><div class="propeller"><i></i><i></i><i></i></div></div>
+      <div class="sub-hull">
+        <div class="porthole cat-window" role="img" aria-label="潜水艦の窓から顔を出すくろすけ">
+          <svg viewBox="0 0 200 200" class="kurosuke" aria-hidden="true">
+            <path class="cat-ear" d="M48 78 L40 30 L86 52Z"/>
+            <path class="cat-ear" d="M152 78 L160 30 L114 52Z"/>
+            <path class="cat-ear-in" d="M54 66 L50 42 L76 54Z"/>
+            <path class="cat-ear-in" d="M146 66 L150 42 L124 54Z"/>
+            <ellipse class="cat-face" cx="100" cy="112" rx="64" ry="58"/>
+            <g class="cat-eyes">
+              <ellipse cx="76" cy="106" rx="9" ry="13"/>
+              <ellipse cx="124" cy="106" rx="9" ry="13"/>
+              <circle class="eye-shine" cx="79" cy="101" r="3"/>
+              <circle class="eye-shine" cx="127" cy="101" r="3"/>
+            </g>
+            <path class="cat-nose" d="M94 128 h12 l-6 7Z"/>
+            <path class="cat-mouth" d="M100 135 q0 7 -9 7 M100 135 q0 7 9 7" fill="none"/>
+            <g class="cat-whiskers">
+              <path d="M30 122 L62 128 M32 140 L62 136"/>
+              <path d="M170 122 L138 128 M168 140 L138 136"/>
+            </g>
+            <ellipse class="cat-paw" cx="58" cy="182" rx="20" ry="14"/>
+            <ellipse class="cat-paw" cx="142" cy="182" rx="20" ry="14"/>
+            <path class="paw-line" d="M52 174 v10 M64 174 v10 M136 174 v10 M148 174 v10"/>
+          </svg>
+        </div>
+        <div class="sub-text">
+          <h3>やししま。</h3>
+          <div class="p-en">YASISIMA</div>
+          <p>絵を描いています。<br>ここは、やししま。の公式サイトです。作品やお知らせをのせていきます。</p>
+          <div class="sns-row">
+            <a href="https://x.com/yasisima_o" target="_blank" rel="noopener">X（Twitter）</a>
+          </div>
+        </div>
+        <div class="porthole small ph1" aria-hidden="true"></div>
+        <div class="porthole small ph2" aria-hidden="true"></div>
+      </div>
+      <div class="sub-bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     </div>
   </div>
 </section>
