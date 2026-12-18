@@ -527,7 +527,7 @@
 
 <style>
   /* ---------- submarine profile ---------- */
-  .submarine{position:relative;max-width:680px;margin:64px auto 10px;
+  .submarine{position:relative;max-width:680px;margin:104px auto 10px;
     animation:subBob 6.5s ease-in-out infinite}
   @keyframes subBob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-13px) rotate(.7deg)}}
   .sub-hull{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(16px,4vw,34px);
@@ -538,7 +538,7 @@
       0 26px 50px rgba(0,0,0,.4)}
   .sub-hull::before{content:"";position:absolute;inset:12px;border:2px dashed rgba(122,79,16,.35);
     border-radius:999px;pointer-events:none}
-  .sub-tower{position:absolute;z-index:1;top:-44px;left:24%;width:118px;height:62px;
+  .sub-tower{position:absolute;z-index:1;top:-44px;left:16%;width:118px;height:62px;
     background:linear-gradient(180deg,#f0cd6e,#d9a63c);border-radius:26px 26px 8px 8px;
     box-shadow:inset 0 -10px 16px rgba(146,96,20,.3)}
   .periscope{position:absolute;top:-46px;left:44px;width:13px;height:52px;background:#8a623d;border-radius:6px}
@@ -548,7 +548,7 @@
   .sub-tail{position:absolute;z-index:1;left:-34px;top:50%;width:44px;height:96px;transform:translateY(-50%);
     background:linear-gradient(180deg,#e8b84b,#c98f2e);
     clip-path:polygon(100% 32%,100% 68%,18% 100%,18% 0)}
-  .propeller{position:absolute;left:-26px;top:50%;width:14px;height:104px;transform:translateY(-50%);
+  .propeller{position:absolute;z-index:1;left:-62px;top:50%;width:14px;height:104px;transform:translateY(-50%);
     animation:propSpin 1.15s linear infinite;transform-origin:center}
   .propeller i{position:absolute;left:0;top:50%;width:14px;height:48px;margin-top:-48px;
     background:rgba(191,230,201,.85);border-radius:50% 50% 50% 50%/62% 62% 38% 38%}
@@ -556,7 +556,7 @@
   .propeller i:nth-child(3){transform:rotate(240deg);transform-origin:50% 100%}
   @keyframes propSpin{from{transform:translateY(-50%) rotate(0)}to{transform:translateY(-50%) rotate(360deg)}}
   .sub-beam{position:absolute;z-index:0;right:-130px;top:44%;width:190px;height:120px;
-    background:linear-gradient(90deg,rgba(246,220,141,.4),transparent 78%);
+    background:linear-gradient(90deg,rgba(246,220,141,.62),transparent 78%);
     clip-path:polygon(0 42%,100% 0,100% 100%,0 58%);
     animation:beamGlow 4s ease-in-out infinite alternate;pointer-events:none}
   @keyframes beamGlow{from{opacity:.45}to{opacity:.95}}
@@ -568,7 +568,7 @@
   .porthole.small{position:absolute;width:44px;height:44px;border-width:6px}
   .porthole.ph1{right:26px;top:24px}
   .porthole.ph2{right:78px;bottom:20px;width:32px;height:32px}
-  .kurosuke{position:absolute;left:50%;bottom:-16%;width:112%;transform:translateX(-50%);
+  .kurosuke{position:absolute;left:50%;bottom:-5%;width:106%;transform:translateX(-50%);
     animation:catPeek 5.2s ease-in-out infinite}
   @keyframes catPeek{0%,100%{transform:translateX(-50%) translateY(4%) rotate(-1.6deg)}
     50%{transform:translateX(-50%) translateY(-2%) rotate(1.6deg)}}
@@ -736,7 +736,7 @@
       <div class="sub-tower" aria-hidden="true">
         <div class="periscope"><span></span></div>
       </div>
-      <div class="sub-tail" aria-hidden="true"><div class="propeller"><i></i><i></i><i></i></div></div>
+      <div class="sub-tail" aria-hidden="true"></div><div class="propeller" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="sub-hull">
         <div class="porthole cat-window" role="img" aria-label="潜水艦の窓から顔を出すくろすけ">
           <svg viewBox="0 0 200 200" class="kurosuke" aria-hidden="true">
@@ -765,7 +765,7 @@
         <div class="sub-text">
           <h3>やししま。</h3>
           <div class="p-en">YASISIMA</div>
-          <p>絵を描いています。<br>ここは、やししま。の公式サイトです。作品やお知らせをのせていきます。</p>
+          <p>絵を描いています。<br>ここは、やししま。の公式サイトです。<br>作品やお知らせをのせていきます。</p>
           <div class="sns-row">
             <a href="https://x.com/yasisima_o" target="_blank" rel="noopener">X（Twitter）</a>
           </div>
