@@ -113,9 +113,8 @@
   .hero{
     position:relative;min-height:100svh;overflow:hidden;
     background:
-      radial-gradient(ellipse 90% 55% at 78% -5%,rgba(224,184,79,.20),transparent 60%),
-      radial-gradient(ellipse 80% 60% at 8% 108%,rgba(109,190,123,.22),transparent 62%),
-      linear-gradient(175deg,#eaf4f6 0%,var(--mist) 42%,#cfe7ee 74%,#bcdce8 100%);
+      radial-gradient(ellipse 90% 55% at 78% -5%,rgba(224,184,79,.22),transparent 60%),
+      linear-gradient(180deg,#eef7f4 0%,#e2f2f0 34%,#cdeaf0 52%,#9fd3de 62%,#6fb3c6 82%,#4d94ae 100%);
   }
   .caustics{
     position:absolute;inset:-20%;pointer-events:none;opacity:.5;mix-blend-mode:screen;
@@ -425,6 +424,103 @@
     .reveal{opacity:1;transform:none}
   }
 </style>
+
+<style>
+  /* ---------- island & depth journey ---------- */
+  .hero-visual.island-scene{
+    width:min(90vw,540px);aspect-ratio:13/10;border:none;border-radius:0;
+    background:none;box-shadow:none;overflow:visible;
+    animation:heroFloat 7s ease-in-out infinite;
+  }
+  .island-svg{width:100%;height:auto;overflow:visible}
+  .isle-sun{fill:#f6dc8d;opacity:.9;animation:sunPulse 5s ease-in-out infinite;transform-origin:408px 74px}
+  .cloud{fill:rgba(255,255,255,.82);animation:cloudDrift 16s ease-in-out infinite alternate}
+  .cloud.c2{animation-duration:21s;animation-direction:alternate-reverse}
+  @keyframes cloudDrift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+  .sea-ring{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2.5;
+    animation:ringPulse 4.6s ease-in-out infinite;transform-origin:260px 322px}
+  .sea-ring.r2{animation-delay:1.4s;stroke:rgba(255,255,255,.4)}
+  @keyframes ringPulse{0%,100%{transform:scale(.96);opacity:.45}50%{transform:scale(1.05);opacity:.9}}
+  .island-bob{animation:islandBob 5.6s ease-in-out infinite}
+  @keyframes islandBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .sand{fill:#f2dfae}
+  .sand-top{fill:#f8ecc4}
+  .palm-trunk{stroke:#a97c50;stroke-width:13;stroke-linecap:round}
+  .palm-fronds{fill:#4da36a;transform-origin:292px 160px;animation:frondSway 4.8s ease-in-out infinite}
+  .palm-fronds path:nth-child(2n){fill:#6dbe7b}
+  @keyframes frondSway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.6deg)}}
+  .coconut{fill:#8a623d}
+  .isle-sprout{transform-origin:196px 306px;animation:sproutSway 3.4s ease-in-out infinite}
+  .isle-sprout path:first-child{stroke:#3e8f5a;stroke-width:4;stroke-linecap:round}
+  .isle-sprout .leaf-l{fill:#57a96e}
+  .isle-sprout .leaf-r{fill:#8fd09a}
+  .grass path{fill:none;stroke:#57a96e;stroke-width:3.4;stroke-linecap:round}
+  .wave-line-svg{fill:none;stroke:rgba(255,255,255,.75);stroke-width:3;stroke-linecap:round;
+    animation:waveLineDrift 5s ease-in-out infinite alternate}
+  .wave-line-svg.w2{animation-duration:6.5s;animation-direction:alternate-reverse;opacity:.7}
+  @keyframes waveLineDrift{from{transform:translateX(-10px)}to{transform:translateX(12px)}}
+  .island-scene .visual-note{bottom:-6px;color:rgba(255,255,255,.95);text-shadow:0 2px 10px rgba(23,90,122,.45)}
+
+  /* going deeper */
+  .wave-to-bg{background:#4d94ae}
+  .wave-to-bg path{fill:#dff3f2}
+  #topics{background:linear-gradient(180deg,#dff3f2,#bfe6ec)}
+  #works{background:linear-gradient(180deg,#bfe6ec,#7fb8c9 58%,#4d94ae)}
+  #works .sec-head h2{color:#0f4258}
+  #works .giant{-webkit-text-stroke:1px rgba(255,255,255,.35)}
+  #works .v-label{color:rgba(15,66,88,.6)}
+  .wave-to-navy{background:#4d94ae}
+  #gallery{background:linear-gradient(180deg,var(--navy),#0a2436 55%,#071a28)}
+  .wave-to-light{background:#071a28}
+  .wave-to-light path{fill:#0a2436}
+  #profile{background:linear-gradient(180deg,#0a2436,#061c2a)}
+  #profile .sec-head h2{color:#eaf6f8}
+  #profile .sec-head .en{color:#9fd8a8}
+  #profile .sec-head::after{background:linear-gradient(90deg,rgba(255,255,255,.45),transparent)}
+  footer{background:#04141f}
+
+  /* fish silhouettes */
+  .fish{position:absolute;z-index:1;width:44px;height:18px;pointer-events:none;opacity:.4;
+    background:rgba(15,66,88,.55);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    animation:fishSwim 26s linear infinite}
+  .fish::after{content:"";position:absolute;right:-13px;top:1px;
+    border:8px solid transparent;border-right:14px solid rgba(15,66,88,.55)}
+  .fish.f1{top:16%;left:-70px}
+  .fish.f2{top:64%;left:-70px;transform:scale(.7);animation-duration:34s;animation-delay:-14s;opacity:.3}
+  .fish.f3{top:38%;left:-70px;transform:scale(.5);animation-duration:42s;animation-delay:-26s;opacity:.25}
+  @keyframes fishSwim{
+    0%{transform:translateX(0) translateY(0)}
+    25%{transform:translateX(28vw) translateY(-14px)}
+    50%{transform:translateX(56vw) translateY(8px)}
+    75%{transform:translateX(84vw) translateY(-10px)}
+    100%{transform:translateX(118vw) translateY(0)}
+  }
+
+  /* jellyfish in the deep */
+  .jelly{position:absolute;z-index:1;width:54px;pointer-events:none;opacity:.85;
+    animation:jellyFloat 9s ease-in-out infinite}
+  .jelly::before{content:"";display:block;height:34px;
+    background:radial-gradient(circle at 50% 0%,rgba(191,230,201,.95),rgba(127,184,201,.35) 75%);
+    border-radius:54px 54px 14px 14px;
+    box-shadow:0 0 26px rgba(159,216,168,.55)}
+  .jelly span{display:block;height:52px;margin:2px 7px 0;
+    background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(191,230,201,.65) 6px 8px,transparent 8px 14px);
+    border-radius:0 0 20px 20px;animation:tentacleWave 3.2s ease-in-out infinite alternate;
+    transform-origin:top center}
+  .jelly.j1{top:12%;right:7%}
+  .jelly.j2{top:56%;left:4%;transform:scale(.68);animation-duration:12s;animation-delay:-5s;opacity:.65}
+  @keyframes jellyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+  @keyframes tentacleWave{from{transform:skewX(-4deg)}to{transform:skewX(4deg)}}
+  #gallery::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.7;
+    background:
+      radial-gradient(circle at 14% 22%,rgba(191,230,201,.8) 0 2px,transparent 4px),
+      radial-gradient(circle at 82% 16%,rgba(255,255,255,.8) 0 2px,transparent 4px),
+      radial-gradient(circle at 64% 74%,rgba(191,230,201,.7) 0 2px,transparent 4px),
+      radial-gradient(circle at 28% 86%,rgba(255,255,255,.7) 0 2px,transparent 4px),
+      radial-gradient(circle at 92% 58%,rgba(224,184,79,.65) 0 2px,transparent 4px);
+    animation:planktonGlow 5s ease-in-out infinite alternate}
+  @keyframes planktonGlow{from{opacity:.35}to{opacity:.85}}
+</style>
 </head>
 <body>
 
@@ -456,12 +552,40 @@
   <div class="bubbles" aria-hidden="true"></div>
   <div class="leaves" aria-hidden="true"></div>
   <div class="hero-inner">
-    <div class="hero-visual" role="img" aria-label="メインイラスト（差し替え予定）">
-      <div class="sun"></div>
-      <div class="hill a"></div>
-      <div class="hill b"></div>
-      <svg class="sprout" viewBox="0 0 48 48"><path d="M24 46 V26" stroke="#2f6b45" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M24 28 C14 28 8 20 8 10 C18 10 24 17 24 28Z" fill="#57a96e"/><path d="M24 24 C24 14 30 7 40 6 C40 16 34 24 24 24Z" fill="#8fd09a"/></svg>
-      <div class="visual-note">MAIN VISUAL</div>
+    <div class="hero-visual island-scene" role="img" aria-label="🌱のあるヤシの木の島">
+      <svg viewBox="0 0 520 400" class="island-svg" aria-hidden="true">
+        <circle class="isle-sun" cx="408" cy="74" r="40"/>
+        <g class="cloud c1"><ellipse cx="96" cy="66" rx="52" ry="17"/><ellipse cx="128" cy="54" rx="36" ry="15"/></g>
+        <g class="cloud c2"><ellipse cx="330" cy="42" rx="42" ry="13"/><ellipse cx="356" cy="33" rx="27" ry="11"/></g>
+        <ellipse class="sea-ring r1" cx="260" cy="322" rx="238" ry="42"/>
+        <ellipse class="sea-ring r2" cx="260" cy="322" rx="186" ry="31"/>
+        <g class="island-bob">
+          <path class="sand" d="M92 322 C150 272 370 272 428 322 C380 348 140 348 92 322Z"/>
+          <path class="sand-top" d="M140 308 C196 278 324 278 380 308 C330 328 190 328 140 308Z"/>
+          <path class="palm-trunk" d="M262 300 C258 244 268 196 292 158" fill="none"/>
+          <g class="palm-fronds">
+            <path d="M292 158 C252 122 206 116 168 136 C208 138 252 150 292 168Z"/>
+            <path d="M292 158 C276 112 244 88 204 82 C238 104 268 132 288 164Z"/>
+            <path d="M292 158 C300 110 328 84 366 76 C336 102 312 132 298 164Z"/>
+            <path d="M292 158 C330 124 378 118 414 140 C372 140 328 152 296 168Z"/>
+            <path d="M292 158 C292 118 306 92 332 74 C318 106 306 136 298 162Z"/>
+          </g>
+          <circle class="coconut" cx="282" cy="166" r="10"/>
+          <circle class="coconut" cx="302" cy="168" r="9"/>
+          <g class="isle-sprout">
+            <path d="M196 306 V282" fill="none"/>
+            <path class="leaf-l" d="M196 288 C182 288 174 278 174 266 C186 266 196 275 196 288Z"/>
+            <path class="leaf-r" d="M196 284 C196 271 204 263 216 262 C216 274 208 284 196 284Z"/>
+          </g>
+          <g class="grass">
+            <path d="M330 306 q3-16 10-22 M340 308 q-1-15 5-24 M322 308 q-4-13-12-18"/>
+            <path d="M150 312 q3-13 9-18 M160 314 q0-12 5-19"/>
+          </g>
+        </g>
+        <path class="wave-line-svg w1" d="M40 352 q22-12 44 0 t44 0 t44 0"/>
+        <path class="wave-line-svg w2" d="M330 366 q22-12 44 0 t44 0 t44 0"/>
+      </svg>
+      <div class="visual-note">YASISIMA ISLAND</div>
     </div>
     <div class="hero-logo">
       <div class="name">やししま。</div>
@@ -494,8 +618,9 @@
 </section>
 
 <section id="works">
+  <div class="fish f1" aria-hidden="true"></div><div class="fish f2" aria-hidden="true"></div><div class="fish f3" aria-hidden="true"></div>
   <div class="giant" aria-hidden="true">Works Works Works</div>
-  <div class="v-label">WORKS *</div>
+  <div class="v-label">WORKS * -30m</div>
   <div class="section-inner">
     <div class="sec-head reveal"><h2>作品</h2><span class="en">WORKS</span></div>
     <div class="carousel reveal d1" id="worksCarousel"></div>
@@ -508,9 +633,10 @@
 </div>
 
 <section id="gallery">
+  <div class="jelly j1" aria-hidden="true"><span></span></div><div class="jelly j2" aria-hidden="true"><span></span></div>
   <div class="gallery-bubbles" aria-hidden="true"></div>
   <div class="giant" aria-hidden="true">Gallery Gallery Gallery</div>
-  <div class="v-label">GALLERY *</div>
+  <div class="v-label">GALLERY * -200m</div>
   <div class="section-inner">
     <div class="sec-head reveal"><h2>ギャラリー</h2><span class="en">GALLERY</span></div>
     <div class="carousel reveal d1" id="galleryCarousel"></div>
