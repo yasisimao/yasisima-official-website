@@ -276,10 +276,11 @@
   .topic-banner.a{background:linear-gradient(140deg,#7fb8c9,var(--deep) 70%)}
   .topic-banner.b{background:linear-gradient(140deg,#a8d8ae,var(--leaf-deep) 72%)}
   .topic-banner::before{
-    content:"";position:absolute;inset:-30%;
+    content:"";position:absolute;inset:-30%;z-index:0;opacity:.55;
     background:radial-gradient(circle at 78% 16%,rgba(255,255,255,.55),transparent 42%);
     animation:causticsDrift 8s ease-in-out infinite alternate;
   }
+  .topic-banner>span{position:relative;z-index:1}
   .topic-banner .t-date{position:relative;font-size:11px;letter-spacing:.34em;font-family:"Cormorant Garamond",serif;opacity:.9}
   .topic-banner .t-title{position:relative;font-size:clamp(15px,3.6vw,19px);letter-spacing:.12em;line-height:1.6}
   .topics-list{margin-top:26px;display:flex;flex-direction:column}
@@ -289,6 +290,7 @@
     transition:padding-left .3s,color .3s;
   }
   .topics-list a:hover{padding-left:16px;color:var(--deep)}
+  .topics-list a span{flex:1;text-wrap:balance}
   .topics-list time{font-size:12px;letter-spacing:.2em;color:var(--leaf-deep);white-space:nowrap;font-family:"Cormorant Garamond",serif}
 
   #works{overflow:hidden}
