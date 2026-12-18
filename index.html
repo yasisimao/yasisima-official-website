@@ -572,14 +572,14 @@
     animation:catPeek 5.2s ease-in-out infinite}
   @keyframes catPeek{0%,100%{transform:translateX(-50%) translateY(4%) rotate(-1.6deg)}
     50%{transform:translateX(-50%) translateY(-2%) rotate(1.6deg)}}
-  .cat-face,.cat-ear,.cat-paw{fill:#23272e}
-  .cat-ear-in{fill:#e8a7b8}
-  .cat-eyes ellipse{fill:#f6dc8d}
-  .cat-eyes .eye-shine{fill:#fff}
-  .cat-nose{fill:#e88ca0}
-  .cat-mouth{stroke:#f2e9ec;stroke-width:3;stroke-linecap:round}
-  .cat-whiskers path{stroke:rgba(255,255,255,.85);stroke-width:3;stroke-linecap:round}
-  .paw-line{stroke:rgba(255,255,255,.5);stroke-width:2.6;stroke-linecap:round}
+  .cat-ear,.cat-paw{fill:#26292f}
+  .cat-face{fill:url(#kuroHead)}
+  .cat-eyes .eye-white{fill:#f4f1ea}
+  .cat-eyes .eye-slit{fill:#17181c}
+  .cat-whiskers path{stroke:#57a96e;stroke-width:3.4;stroke-linecap:round}
+  .cat-sprout path:first-child{stroke:#3e8f5a;stroke-width:3;stroke-linecap:round}
+  .cat-sprout .sprout-l{fill:#8fd09a}
+  .cat-sprout .sprout-r{fill:#57a96e}
   .sub-text{position:relative;z-index:2;min-width:0}
   .sub-text h3{font-size:clamp(26px,5.4vw,36px);letter-spacing:.14em;color:#4a3410;margin:0}
   .sub-text .p-en{font-family:"Cormorant Infant",serif;letter-spacing:.42em;font-size:13px;
@@ -740,26 +740,33 @@
       <div class="sub-hull">
         <div class="porthole cat-window" role="img" aria-label="潜水艦の窓から顔を出すくろすけ">
           <svg viewBox="0 0 200 200" class="kurosuke" aria-hidden="true">
-            <path class="cat-ear" d="M48 78 L40 30 L86 52Z"/>
-            <path class="cat-ear" d="M152 78 L160 30 L114 52Z"/>
-            <path class="cat-ear-in" d="M54 66 L50 42 L76 54Z"/>
-            <path class="cat-ear-in" d="M146 66 L150 42 L124 54Z"/>
-            <ellipse class="cat-face" cx="100" cy="112" rx="64" ry="58"/>
+            <defs>
+              <radialGradient id="kuroHead" cx="62%" cy="30%" r="85%">
+                <stop offset="0%" stop-color="#4a4e55"/>
+                <stop offset="55%" stop-color="#2e3138"/>
+                <stop offset="100%" stop-color="#1d1f24"/>
+              </radialGradient>
+            </defs>
+            <path class="cat-ear" d="M42 84 L34 26 Q36 18 44 24 L84 56Z"/>
+            <path class="cat-ear" d="M158 84 L166 26 Q164 18 156 24 L116 56Z"/>
+            <ellipse class="cat-face" cx="100" cy="116" rx="76" ry="64"/>
+            <g class="cat-sprout">
+              <path d="M100 54 V40" fill="none"/>
+              <path class="sprout-l" d="M100 42 C88 42 80 34 79 22 C91 22 100 30 100 42Z"/>
+              <path class="sprout-r" d="M100 40 C100 29 107 22 118 21 C118 32 111 40 100 40Z"/>
+            </g>
             <g class="cat-eyes">
-              <ellipse cx="76" cy="106" rx="9" ry="13"/>
-              <ellipse cx="124" cy="106" rx="9" ry="13"/>
-              <circle class="eye-shine" cx="79" cy="101" r="3"/>
-              <circle class="eye-shine" cx="127" cy="101" r="3"/>
+              <path class="eye-white" d="M34 116 h44 a22 20 0 0 1 -44 0Z"/>
+              <path class="eye-white" d="M122 116 h44 a22 20 0 0 1 -44 0Z"/>
+              <rect class="eye-slit" x="49" y="116" width="14" height="20"/>
+              <rect class="eye-slit" x="137" y="116" width="14" height="20"/>
             </g>
-            <path class="cat-nose" d="M94 128 h12 l-6 7Z"/>
-            <path class="cat-mouth" d="M100 135 q0 7 -9 7 M100 135 q0 7 9 7" fill="none"/>
             <g class="cat-whiskers">
-              <path d="M30 122 L62 128 M32 140 L62 136"/>
-              <path d="M170 122 L138 128 M168 140 L138 136"/>
+              <path d="M14 146 H48 M16 156 H48"/>
+              <path d="M186 146 H152 M184 156 H152"/>
             </g>
-            <ellipse class="cat-paw" cx="58" cy="182" rx="20" ry="14"/>
-            <ellipse class="cat-paw" cx="142" cy="182" rx="20" ry="14"/>
-            <path class="paw-line" d="M52 174 v10 M64 174 v10 M136 174 v10 M148 174 v10"/>
+            <ellipse class="cat-paw" cx="56" cy="188" rx="22" ry="15"/>
+            <ellipse class="cat-paw" cx="144" cy="188" rx="22" ry="15"/>
           </svg>
         </div>
         <div class="sub-text">
