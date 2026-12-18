@@ -225,12 +225,8 @@
     font-size:10px;letter-spacing:.5em;text-indent:.5em;color:var(--deep);
     font-family:"Cormorant Garamond",serif;opacity:.85;
   }
-  .scroll-hint::after{
-    content:"";width:1px;height:44px;
-    background:linear-gradient(180deg,var(--deep),transparent);
-    animation:scrollLine 2.2s ease-in-out infinite;transform-origin:top;
-  }
-  @keyframes scrollLine{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+  .scroll-hint{animation:scrollBounce 2.4s ease-in-out infinite}
+  @keyframes scrollBounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
 </style>
 <style>
   /* ---------- waves ---------- */
@@ -306,7 +302,7 @@
   @keyframes giantFlow{from{transform:translateX(2%)}to{transform:translateX(-46%)}}
   .carousel{
     display:flex;gap:22px;overflow-x:auto;padding:26px 6px 34px;
-    scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;user-select:none;-webkit-user-select:none;
   }
   .carousel::-webkit-scrollbar{display:none}
   .card{
@@ -594,6 +590,14 @@
   }
   cards(document.getElementById('worksCarousel'),'作品');
   cards(document.getElementById('galleryCarousel'),'イラスト');
+
+  // drag to scroll carousels (desktop)
+  document.querySelectorAll('.carousel').forEach(function(el){
+    var down=false,startX=0,startL=0;
+    el.addEventListener('pointerdown',function(e){ down=true; startX=e.clientX; startL=el.scrollLeft; el.style.cursor='grabbing'; });
+    addEventListener('pointermove',function(e){ if(down) el.scrollLeft=startL-(e.clientX-startX); });
+    addEventListener('pointerup',function(){ down=false; el.style.cursor='grab'; });
+  });
 
   // menu
   var btn=document.getElementById('menuBtn');
