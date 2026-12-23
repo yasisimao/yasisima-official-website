@@ -273,6 +273,10 @@
 .scroll-hint{transform:translateX(-50%)!important}
 
 /* 2026-12-24 adjustments */
+.carousel{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));overflow:visible!important;scroll-snap-type:none;padding:10px 4px 20px}
+.carousel .card{flex:none;width:auto}
+@media(max-width:640px){.carousel{grid-template-columns:1fr 1fr;gap:14px}}
+
 .card,.card:nth-child(odd),.card:nth-child(even),.card:hover{transform:none!important}
 .card::before{display:none!important}
 .carousel.expanded{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));overflow:visible;scroll-snap-type:none;padding:10px 4px 20px}
@@ -769,7 +773,6 @@
   <div class="section-inner">
     <div class="sec-head reveal"><h2>作品</h2><span class="en">WORKS</span></div>
     <div class="carousel reveal d1" id="worksCarousel"></div>
-    <div class="more-wrap reveal d2"><a class="more-btn" href="#works">VIEW MORE <span aria-hidden="true">&gt;&gt;</span></a></div>
   </div>
 </section>
 
@@ -785,7 +788,6 @@
   <div class="section-inner">
     <div class="sec-head reveal"><h2>ファンアート</h2><span class="en">FAN ART</span></div>
     <div class="carousel reveal d1" id="galleryCarousel"></div>
-    <div class="more-wrap reveal d2"><a class="more-btn" href="#gallery">VIEW MORE <span aria-hidden="true">&gt;&gt;</span></a></div>
   </div>
 </section>
 
