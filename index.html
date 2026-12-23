@@ -273,6 +273,15 @@
 .scroll-hint{transform:translateX(-50%)!important}
 
 /* 2026-12-24 adjustments */
+.banner-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.topic-banner{position:relative;overflow:hidden}
+.card .art{position:relative;overflow:hidden}
+.card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.main-visual img{position:absolute;inset:0}
+.topic-banner .t-title{white-space:nowrap;font-size:clamp(13px,3.4vw,19px);letter-spacing:.06em}
+.topics-list a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){.topics-list a{gap:12px}.topics-list a span{font-size:14px}}
+
 .main-visual{width:min(92vw,860px);aspect-ratio:4/3;margin:0 auto;border-radius:26px;overflow:hidden;position:relative;background:linear-gradient(160deg,#cfe9ee,#9fd8c8 55%,#7fb8c9);box-shadow:0 24px 60px rgba(23,90,122,.18);display:flex;align-items:center;justify-content:center}
 .main-visual img{width:100%;height:100%;object-fit:cover;display:block}
 .main-visual-label{font-family:"Cormorant Garamond",serif;letter-spacing:.5em;text-indent:.5em;color:rgba(23,57,77,.55);font-size:14px}
@@ -700,7 +709,7 @@
   <div class="leaves" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="main-visual" role="img" aria-label="メインイラスト">
-      <span class="main-visual-label">MAIN VISUAL</span>
+      <img src="images/main.jpg" alt="" onerror="this.remove()"><span class="main-visual-label">MAIN VISUAL</span>
     </div>
     <div class="visual-note">Illustrator</div>
     <div class="hero-logo">
@@ -732,8 +741,8 @@
     <div class="topics-card reveal">
       <div class="sec-head"><h2>お知らせ</h2><span class="en">TOPICS</span></div>
       <div class="topics-grid">
-        <a class="topic-banner a" href="#topics"><span><span class="t-date">2026.12.18</span><br><span class="t-title">公式サイトを開きました</span></span></a>
-        <a class="topic-banner b" href="https://store.line.me/stickershop/product/32687217/ja" target="_blank" rel="noopener"><span><span class="t-date">LINE STAMP</span><br><span class="t-title">「おかしなやさいーズ」販売中！</span></span></a>
+        <a class="topic-banner a" href="#topics"><img class="banner-img" src="images/topics-1.jpg" alt="" onerror="this.remove()"><span><span class="t-date">2026.12.18</span><br><span class="t-title">公式サイトを開きました</span></span></a>
+        <a class="topic-banner b" href="https://store.line.me/stickershop/product/32687217/ja" target="_blank" rel="noopener"><img class="banner-img" src="images/topics-2.jpg" alt="" onerror="this.remove()"><span><span class="t-date">LINE STAMP</span><br><span class="t-title">「おかしなやさいーズ」販売中！</span></span></a>
       </div>
       <div class="topics-list">
         <a href="#topics"><time>2026.12.18</time><span>公式サイトを公開しました</span></a>
@@ -810,10 +819,6 @@
 <footer>
   <div class="f-logo"><span class="name-center">やししま<span class="maru">。</span></span></div>
   <div class="f-sub">OFFICIAL WEBSITE</div>
-  <nav>
-    <a href="#top">トップ</a><a href="#topics">お知らせ</a><a href="#works">作品</a>
-    <a href="#gallery">ファンアート</a><a href="#profile">プロフィール</a><a href="commission.html">有償依頼</a>
-  </nav>
   <div class="copy">&copy; yasisima.</div>
 </footer>
 
@@ -848,19 +853,19 @@
   });
 
   // placeholder cards
-  function cards(el, label){
+  function cards(el, label, prefix){
     if(!el) return;
     var grads=['g1','g2','g3','g4','g5','g6'];
     for(var i=0;i<6;i++){
       var f=document.createElement('figure'); f.className='card';
-      f.innerHTML='<div class="art '+grads[i]+'"></div><figcaption>'+
+      f.innerHTML='<div class="art '+grads[i]+'"><img src="images/'+prefix+'-'+(i+1)+'.jpg" alt="" onerror="this.remove()"></div><figcaption>'+
         '<div class="c-title">タイトル</div>'+
         '<div class="c-sub">制作日：―</div></figcaption>';
       el.appendChild(f);
     }
   }
-  cards(document.getElementById('worksCarousel'),'作品');
-  cards(document.getElementById('galleryCarousel'),'イラスト');
+  cards(document.getElementById('worksCarousel'),'作品','works');
+  cards(document.getElementById('galleryCarousel'),'イラスト','fanart');
 
   // drag to scroll carousels (desktop)
   document.querySelectorAll('.carousel').forEach(function(el){
