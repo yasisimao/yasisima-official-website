@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ポートフォリオ｜やししま。OFFICIAL WEBSITE</title>
+<meta name="description" content="やししま。ポートフォリオ">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Shippori Mincho",serif;color:#17394d;background:linear-gradient(180deg,#eef7f5,#dff3f2 40%,#cfe9ee);min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+.back{display:inline-block;text-decoration:none;letter-spacing:.14em;color:#2c6b8c;margin-bottom:34px}
+.back:hover{text-decoration:underline}
+.head{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.avatar{width:104px;height:104px;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 10px 28px rgba(23,90,122,.18);flex:none;background:#fff}
+.avatar img{width:100%;height:100%;object-fit:cover;transform:translate(-4%,-3%) scale(1.04)}
+.name{font-size:clamp(30px,6vw,44px);letter-spacing:.14em;font-weight:600}
+.name .maru{margin-left:.02em}
+.role{font-family:"Cormorant Garamond",serif;letter-spacing:.42em;color:#2c6b8c;margin-top:4px}
+.intro{line-height:2;color:#33586b;max-width:640px;margin:10px 0 30px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.tab{font-family:inherit;font-size:15px;letter-spacing:.12em;padding:9px 20px;border-radius:999px;border:1px solid rgba(44,107,140,.45);background:rgba(255,255,255,.65);color:#17394d;cursor:pointer}
+.tab.on{background:#175a7a;color:#fff;border-color:#175a7a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.work{background:rgba(255,255,255,.82);border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(23,90,122,.12)}
+.art{aspect-ratio:4/3}
+figcaption{padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px}
+.cat{font-size:12px;letter-spacing:.2em;color:#3f8a4e}
+.title{font-size:17px;font-weight:600;letter-spacing:.06em}
+.date{font-size:13px;color:#5b7d8f}
+.work.hide{display:none}
+footer{text-align:center;color:#5b7d8f;letter-spacing:.2em;padding:10px 0 0;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← トップへ戻る</a>
+<div class="head">
+  <div class="avatar"><img src="data:image/webp;base64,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" alt=""></div>
+  <div>
+    <div class="name">やししま<span class="maru">。</span></div>
+    <div class="role">ILLUSTRATOR / PORTFOLIO</div>
+  </div>
+</div>
+<p class="intro">閲覧ありがとうございます！ Illustratorのやししま。です。ご依頼はXのDM・メール・skebまでご相談ください。</p>
+<div class="tabs"><button class="tab on" data-cat="all">すべて</button><button class="tab" data-cat="illust">一枚絵</button><button class="tab" data-cat="stand">立ち絵</button><button class="tab" data-cat="sheet">三面図</button><button class="tab" data-cat="logo">ロゴ</button><button class="tab" data-cat="manga">漫画</button></div>
+<div class="grid">
+<figure class="work" data-cat="illust"><div class="art" style="background:linear-gradient(150deg,#bfe6ec,#7fb8c9)"></div><figcaption><span class="cat">一枚絵</span><span class="title">タイトル</span><span class="date">制作日：―</span></figcaption></figure>
+<figure class="work" data-cat="illust"><div class="art" style="background:linear-gradient(150deg,#d9f2df,#9fd8a8)"></div><figcaption><span class="cat">一枚絵</span><span class="title">タイトル</span><span class="date">制作日：―</span></figcaption></figure>
+<figure class="work" data-cat="illust"><div class="art" style="background:linear-gradient(150deg,#fdf0c9,#e8c96a)"></div><figcaption><span class="cat">一枚絵</span><span class="title">タイトル</span><span class="date">制作日：―</span></figcaption></figure>
+<figure class="work" data-cat="stand"><div class="art" style="background:linear-gradient(150deg,#bfe6ec,#7fb8c9)"></div><figcaption><span class="cat">立ち絵</span><span class="title">タイトル</span><span class="date">制作日：―</span></figcaption></figure>
+<figure class="work" data-cat="stand"><div class="art" style="background:linear-gradient(150deg,#bfe6ec,#7fb8c9)"></div><figcaption><span class="cat">立ち絵</span><span class="title">タイトル</span><span class="date">制作日：―</span></figcaption></figure>
+<figure class="work" data-cat="stand"><div class="art" style="background:linear-gradient(150deg,#bfe6ec,#7fb8c9)"></div><figcaption><span class="cat">立ち絵</span><span class="title">タイトル</span><span class="date">制作日：―</span></figcaption></figure>
+<figure class="work" data-cat="sheet"><div class="art" style="background:linear-gradient(150deg,#d6e6f5,#8fb6d9)"></div><figcaption><span class="cat">三面図</span><span class="title">タイトル</span><span class="date">制作日：―</span></figcaption></figure>
+<figure class="work" data-cat="sheet"><div class="art" style="background:linear-gradient(150deg,#d6e6f5,#8fb6d9)"></div><figcaption><span class="cat">三面図</span><span class="title">タイトル</span><span class="date">制作日：―</span></figcaption></figure>
+<figure class="work" data-cat="sheet"><div class="art" style="background:linear-gradient(150deg,#d6e6f5,#8fb6d9)"></div><figcaption><span class="cat">三面図</span><span class="title">タイトル</span><span class="date">制作日：―</span></figcaption></figure>
+<figure class="work" data-cat="logo"><div class="art" style="background:linear-gradient(150deg,#bfe6ec,#7fb8c9)"></div><figcaption><span class="cat">ロゴ</span><span class="title">タイトル</span><span class="date">制作日：―</span></figcaption></figure>
+<figure class="work" data-cat="logo"><div class="art" style="background:linear-gradient(150deg,#f5e0e6,#d9a8bc)"></div><figcaption><span class="cat">ロゴ</span><span class="title">タイトル</span><span class="date">制作日：―</span></figcaption></figure>
+<figure class="work" data-cat="logo"><div class="art" style="background:linear-gradient(150deg,#fdf0c9,#e8c96a)"></div><figcaption><span class="cat">ロゴ</span><span class="title">タイトル</span><span class="date">制作日：―</span></figcaption></figure>
+<figure class="work" data-cat="manga"><div class="art" style="background:linear-gradient(150deg,#d6e6f5,#8fb6d9)"></div><figcaption><span class="cat">漫画</span><span class="title">タイトル</span><span class="date">制作日：―</span></figcaption></figure>
+<figure class="work" data-cat="manga"><div class="art" style="background:linear-gradient(150deg,#fdf0c9,#e8c96a)"></div><figcaption><span class="cat">漫画</span><span class="title">タイトル</span><span class="date">制作日：―</span></figcaption></figure>
+<figure class="work" data-cat="manga"><div class="art" style="background:linear-gradient(150deg,#d9f2df,#9fd8a8)"></div><figcaption><span class="cat">漫画</span><span class="title">タイトル</span><span class="date">制作日：―</span></figcaption></figure>
+</div>
+<footer>&copy; yasisima.</footer>
+</div>
+<script>
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+    t.classList.add('on');
+    var cat=t.dataset.cat;
+    document.querySelectorAll('.work').forEach(function(w){
+      w.classList.toggle('hide', cat!=='all' && w.dataset.cat!==cat);
+    });
+  });
+});
+</script>
+</body>
+</html>
