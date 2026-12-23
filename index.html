@@ -228,6 +228,36 @@
   }
   .scroll-hint{animation:scrollBounce 2.4s ease-in-out infinite}
   @keyframes scrollBounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* commission & links (from lit.link / piku.page) */
+#commission{background:linear-gradient(180deg,#061c2a,#04141f);color:#dceef5}
+#commission .sec-head h2{color:#eaf6fa}
+#commission .sec-head .en{color:#7fb8c9}
+.comm-lead{text-align:center;line-height:2;margin:0 auto 34px;max-width:640px}
+.comm-tags{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 auto 44px;max-width:720px}
+.comm-tags .tag{background:rgba(255,255,255,.07);border:1px solid rgba(159,216,232,.35);border-radius:18px;padding:14px 20px;text-align:center}
+.comm-tags .tag b{display:block;color:#bfe6a8;font-size:1.05rem;margin-bottom:4px}
+.comm-tags .tag span{font-size:.85rem;color:#b9d6e2}
+.comm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;max-width:960px;margin:0 auto}
+.comm-card{background:rgba(255,255,255,.06);border:1px solid rgba(159,216,232,.28);border-radius:20px;padding:26px 26px 20px}
+.comm-card h3{margin:0 0 16px;color:#f2d492;font-size:1.05rem;letter-spacing:.12em}
+.price-row{display:flex;justify-content:space-between;gap:16px;padding:9px 2px;border-bottom:1px dashed rgba(159,216,232,.25)}
+.price-row:last-child{border-bottom:none}
+.price-row .pr{color:#fff;white-space:nowrap}
+.comm-note{text-align:center;color:#b9d6e2;margin:22px auto 0;font-size:.9rem}
+.comm-flow{max-width:560px;margin:46px auto 0;text-align:center}
+.comm-flow h3{color:#f2d492;letter-spacing:.12em}
+.flow-step{background:rgba(255,255,255,.07);border:1px solid rgba(159,216,232,.3);border-radius:999px;padding:10px 18px;margin:0 auto}
+.flow-arrow{color:#7fb8c9;margin:6px 0;font-size:.8rem}
+.comm-template{max-width:720px;margin:46px auto 0;background:rgba(255,255,255,.06);border:1px solid rgba(159,216,232,.28);border-radius:20px;padding:26px}
+.comm-template h3{margin:0 0 6px;color:#f2d492;font-size:1.05rem;letter-spacing:.12em}
+.comm-template p{color:#b9d6e2;font-size:.9rem;margin:0 0 14px}
+.comm-template pre{white-space:pre-wrap;word-break:break-word;background:rgba(4,20,31,.65);border-radius:14px;padding:18px;line-height:1.9;font-size:.9rem;color:#eaf6fa;margin:0}
+.copy-btn{display:block;margin:16px auto 0;background:var(--leaf,#5da85f);color:#fff;border:none;border-radius:999px;padding:11px 30px;font-size:.95rem;cursor:pointer}
+.copy-btn:hover{filter:brightness(1.08)}
+.comm-contact{text-align:center;margin:44px auto 0;line-height:2}
+.comm-contact a{color:#bfe6a8}
+.sns-row a{font-size:.85rem}
 </style>
 <style>
   /* ---------- waves ---------- */
@@ -626,6 +656,7 @@
     <a href="#works">作品<small>WORKS</small></a>
     <a href="#gallery">ギャラリー<small>GALLERY</small></a>
     <a href="#profile">プロフィール<small>PROFILE</small></a>
+    <a href="#commission">有償依頼<small>COMMISSION</small></a>
     <a href="#contact">リンク<small>LINKS</small></a>
   </nav>
 </aside>
@@ -748,9 +779,17 @@
         <div class="sub-text">
           <h3>やししま。</h3>
           <div class="p-en">YASISIMA</div>
-          <p>絵を描いています。<br>ここは、やししま。の公式サイトです。<br>作品やお知らせをのせていきます。</p>
+          <p>Illustrator<br>閲覧ありがとうございます！<br>ご依頼はXのDM・メール・skebまで<br>ご相談ください！</p>
           <div class="sns-row">
-            <a href="https://x.com/yasisima_o" target="_blank" rel="noopener">X（Twitter）</a>
+            <a href="https://x.com/yasisima_o" target="_blank" rel="noopener">X</a>
+            <a href="mailto:yasisima.o@gmail.com">メール</a>
+            <a href="https://skeb.jp/@yasisima_o" target="_blank" rel="noopener">skeb</a>
+            <a href="https://yasisimaten.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+            <a href="https://www.pixiv.net/users/71918052" target="_blank" rel="noopener">pixiv</a>
+            <a href="https://www.tiktok.com/@yasisima_o" target="_blank" rel="noopener">TikTok</a>
+            <a href="https://www.youtube.com/@yasisima_o" target="_blank" rel="noopener">YouTube</a>
+            <a href="https://bsky.app/profile/yasisimao.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+            <a href="https://marshmallow-qa.com/nepia_irasuto" target="_blank" rel="noopener">マシュマロ</a>
           </div>
         </div>
         <div class="porthole small ph1" aria-hidden="true"></div>
@@ -761,12 +800,83 @@
   </div>
 </section>
 
+<section id="commission">
+  <div class="section-inner">
+    <div class="sec-head reveal"><h2>有償依頼について</h2><span class="en">COMMISSION</span></div>
+    <p class="comm-lead reveal">閲覧ありがとうございます！<br>ご依頼はXのDM、skeb、メールまでご相談ください！</p>
+    <div class="comm-tags reveal">
+      <div class="tag"><b>#ひこばえ見ろ</b><span>巡回タグ（FAありがとうございます❤️‍🔥）</span></div>
+      <div class="tag"><b>#花咲く場所で希望を育てて</b><span>一次創作のタイトル</span></div>
+    </div>
+    <div class="comm-grid reveal">
+      <div class="comm-card">
+        <h3>《料金表》</h3>
+        <div class="price-row"><span>バストアップ</span><span class="pr">￥7,500〜</span></div>
+        <div class="price-row"><span>ウエストアップ</span><span class="pr">￥10,000〜</span></div>
+        <div class="price-row"><span>全身（立ち絵）</span><span class="pr">￥15,000〜</span></div>
+        <div class="price-row"><span>全身（キャラデザ含む）</span><span class="pr">￥30,000〜</span></div>
+        <div class="price-row"><span>全身（1枚絵）</span><span class="pr">￥30,000〜</span></div>
+        <div class="price-row"><span>ミニキャラ</span><span class="pr">￥5,000〜</span></div>
+      </div>
+      <div class="comm-card">
+        <h3>《オプション》</h3>
+        <div class="price-row"><span>背景（シンプル）</span><span class="pr">￥1,000〜</span></div>
+        <div class="price-row"><span>背景（1枚絵）</span><span class="pr">￥15,000〜</span></div>
+        <div class="price-row"><span>表情差分</span><span class="pr">￥1,000〜</span></div>
+        <div class="price-row"><span>商用利用料</span><span class="pr">料金の20％</span></div>
+      </div>
+    </div>
+    <p class="comm-note reveal">※著作権譲渡はしておりません。</p>
+    <div class="comm-flow reveal">
+      <h3>《ご依頼の流れ》</h3>
+      <div class="flow-step">ご依頼内容のすり合わせ</div><div class="flow-arrow">▼</div>
+      <div class="flow-step">お見積もりのメール受け取り</div><div class="flow-arrow">▼</div>
+      <div class="flow-step">料金の確定</div><div class="flow-arrow">▼</div>
+      <div class="flow-step">ラフの提出（修正）</div><div class="flow-arrow">▼</div>
+      <div class="flow-step">料金のお支払い</div><div class="flow-arrow">▼</div>
+      <div class="flow-step">ベタ塗りの提出（修正）</div><div class="flow-arrow">▼</div>
+      <div class="flow-step">完全品の提出（修正）</div><div class="flow-arrow">▼</div>
+      <div class="flow-step">納品</div><div class="flow-arrow">▼</div>
+      <div class="flow-step">お取引完了</div>
+    </div>
+    <div class="comm-template reveal">
+      <h3>ご依頼用テンプレート（コピペ用）</h3>
+      <p>ご依頼の際は、こちらをコピーしてご記入ください。</p>
+      <pre id="commTemplate">1.お名前
+
+2.依頼内容
+【予算】
+【サイズ】
+【ファイル形式】
+【納品期限】
+【依頼の区分】（アイコンや1枚絵など）
+【使用目的】
+【商用利用の有無】（グッズ等の販売に使う場合）
+
+3.ご依頼内容の詳細（ポーズや服装、雰囲気など）
+【構図】
+【状況】
+【ポーズ】
+【雰囲気】
+【キャラクターの見た目、服装など】
+【表情】
+【その他ご要望】
+【資料】（既存の絵やイメージに近い写真など送っていただけるとよりイメージのすり合わせが良くなり、相違が生まれにくくなります。）</pre>
+      <button class="copy-btn" id="copyTemplate" type="button">テンプレートをコピー</button>
+    </div>
+    <p class="comm-contact reveal">ご相談は
+      <a href="https://x.com/yasisima_o" target="_blank" rel="noopener">XのDM</a>・
+      <a href="https://skeb.jp/@yasisima_o" target="_blank" rel="noopener">skeb</a>・
+      <a href="mailto:yasisima.o@gmail.com">メール</a> までどうぞ。</p>
+  </div>
+</section>
+
 <footer>
   <div class="f-logo">やししま。</div>
   <div class="f-sub">OFFICIAL WEBSITE</div>
   <nav>
     <a href="#top">トップ</a><a href="#topics">お知らせ</a><a href="#works">作品</a>
-    <a href="#gallery">ギャラリー</a><a href="#profile">プロフィール</a>
+    <a href="#gallery">ギャラリー</a><a href="#profile">プロフィール</a><a href="#commission">有償依頼</a>
   </nav>
   <div class="copy">&copy; yasisima.</div>
 </footer>
@@ -844,6 +954,14 @@
   var toTop=document.getElementById('toTop');
   addEventListener('scroll',function(){ toTop.classList.toggle('show', scrollY>600); },{passive:true});
   toTop.addEventListener('click',function(){ scrollTo({top:0,behavior:'smooth'}); });
+
+  var copyBtn=document.getElementById('copyTemplate');
+  if(copyBtn){copyBtn.addEventListener('click',function(){
+    var t=document.getElementById('commTemplate').innerText;
+    function done(){copyBtn.textContent='コピーしました！';setTimeout(function(){copyBtn.textContent='テンプレートをコピー';},2000);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done);}
+    else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}
+  });}
 </script>
 </body>
 </html>
