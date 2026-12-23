@@ -262,6 +262,14 @@
 .hero-links{position:relative;z-index:4;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:-110px auto 0;padding:0 18px;max-width:560px;opacity:0;animation:fadeIn 1.2s ease 1.5s forwards}
 .hero-links a{background:rgba(255,255,255,.72);border:1px solid rgba(62,143,90,.45);color:#1d4e5f;border-radius:999px;padding:8px 18px;font-size:.88rem;text-decoration:none;transition:transform .25s,background .25s,color .25s}
 .hero-links a:hover{background:var(--leaf-deep,#3e8f5a);color:#fff;transform:translateY(-3px) rotate(-1deg)}
+
+/* background motion removed (2026-12-24) */
+.bubbles,.leaves,.caustics,.light-rays,.gallery-bubbles,.fish,.jelly,.sub-bubbles,.giant{display:none!important}
+*,*::before,*::after{animation:none!important}
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+.hero-logo .sub,.hero-links{opacity:1!important}
+.hero-logo .rule{width:min(300px,62vw)!important}
+.scroll-hint{transform:translateX(-50%)!important}
 </style>
 <style>
   /* ---------- waves ---------- */
