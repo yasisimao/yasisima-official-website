@@ -273,6 +273,12 @@
 .scroll-hint{transform:translateX(-50%)!important}
 
 /* 2026-12-24 adjustments */
+.card,.card:nth-child(odd),.card:nth-child(even),.card:hover{transform:none!important}
+.card::before{display:none!important}
+.carousel.expanded{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));overflow:visible;scroll-snap-type:none;padding:10px 4px 20px}
+.carousel.expanded .card{flex:none;width:auto}
+@media(max-width:640px){.carousel.expanded{grid-template-columns:1fr 1fr;gap:14px}}
+
 .main-visual,.topic-banner.a,.topic-banner.b,.card .art{background:#fff!important}
 .topic-banner{color:#17394d}
 
@@ -906,6 +912,15 @@
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done);}
     else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}
   });}
+
+document.querySelectorAll('.more-btn').forEach(function(b){
+  b.addEventListener('click',function(e){
+    e.preventDefault();
+    var sec=b.closest('section'), car=sec.querySelector('.carousel');
+    var open=car.classList.toggle('expanded');
+    b.innerHTML=(open?'VIEW LESS':'VIEW MORE')+' <span aria-hidden="true">&gt;&gt;</span>';
+  });
+});
 </script>
 </body>
 </html>
