@@ -258,6 +258,10 @@
 .comm-contact{text-align:center;margin:44px auto 0;line-height:2}
 .comm-contact a{color:#bfe6a8}
 .sns-row a{font-size:.85rem}
+
+.hero-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px;max-width:560px;opacity:0;animation:fadeIn 1.2s ease 1.5s forwards}
+.hero-links a{background:rgba(255,255,255,.72);border:1px solid rgba(62,143,90,.45);color:#1d4e5f;border-radius:999px;padding:8px 18px;font-size:.88rem;text-decoration:none;transition:transform .25s,background .25s,color .25s}
+.hero-links a:hover{background:var(--leaf-deep,#3e8f5a);color:#fff;transform:translateY(-3px) rotate(-1deg)}
 </style>
 <style>
   /* ---------- waves ---------- */
@@ -656,7 +660,7 @@
     <a href="#works">作品<small>WORKS</small></a>
     <a href="#gallery">ギャラリー<small>GALLERY</small></a>
     <a href="#profile">プロフィール<small>PROFILE</small></a>
-    <a href="#commission">有償依頼<small>COMMISSION</small></a>
+    <a href="#commission">有償依頼について<small>COMMISSION</small></a>
     <a href="#contact">リンク<small>LINKS</small></a>
   </nav>
 </aside>
@@ -708,7 +712,18 @@
       <div class="rule"></div>
     </div>
   </div>
-  <div class="scroll-hint">SCROLL</div>
+  <nav class="hero-links" aria-label="リンク">
+      <a href="https://x.com/yasisima_o" target="_blank" rel="noopener">X</a>
+      <a href="mailto:yasisima.o@gmail.com">メール</a>
+      <a href="https://skeb.jp/@yasisima_o" target="_blank" rel="noopener">skeb</a>
+      <a href="https://yasisimaten.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
+      <a href="https://www.pixiv.net/users/71918052" target="_blank" rel="noopener">pixiv</a>
+      <a href="https://www.tiktok.com/@yasisima_o" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@yasisima_o" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://bsky.app/profile/yasisimao.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+      <a href="https://marshmallow-qa.com/nepia_irasuto" target="_blank" rel="noopener">マシュマロ</a>
+    </nav>
+    <div class="scroll-hint">SCROLL</div>
 </header>
 
 <div class="wave-wrap wave-to-bg" aria-hidden="true">
