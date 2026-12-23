@@ -273,6 +273,11 @@
 .scroll-hint{transform:translateX(-50%)!important}
 
 /* 2026-12-24 adjustments */
+.main-visual{width:min(92vw,860px);aspect-ratio:4/3;margin:0 auto;border-radius:26px;overflow:hidden;position:relative;background:linear-gradient(160deg,#cfe9ee,#9fd8c8 55%,#7fb8c9);box-shadow:0 24px 60px rgba(23,90,122,.18);display:flex;align-items:center;justify-content:center}
+.main-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.main-visual-label{font-family:"Cormorant Garamond",serif;letter-spacing:.5em;text-indent:.5em;color:rgba(23,57,77,.55);font-size:14px}
+@media(max-width:640px){.main-visual{aspect-ratio:4/5}}
+
 .profile-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .profile-tags .tag{background:rgba(255,255,255,.55);border:1px solid rgba(122,79,16,.35);border-radius:16px;padding:10px 14px;text-align:left}
 .profile-tags .tag b{display:block;color:#3f6b2e;font-size:.98rem;margin-bottom:2px}
@@ -694,41 +699,10 @@
   <div class="bubbles" aria-hidden="true"></div>
   <div class="leaves" aria-hidden="true"></div>
   <div class="hero-inner">
-    <div class="hero-visual island-scene" role="img" aria-label="🌱のあるヤシの木の島">
-      <svg viewBox="0 0 520 400" class="island-svg" aria-hidden="true">
-        <circle class="isle-sun" cx="408" cy="74" r="40"/>
-        <g class="cloud c1"><ellipse cx="96" cy="66" rx="52" ry="17"/><ellipse cx="128" cy="54" rx="36" ry="15"/></g>
-        <g class="cloud c2"><ellipse cx="330" cy="42" rx="42" ry="13"/><ellipse cx="356" cy="33" rx="27" ry="11"/></g>
-        <ellipse class="sea-ring r1" cx="260" cy="322" rx="238" ry="42"/>
-        <ellipse class="sea-ring r2" cx="260" cy="322" rx="186" ry="31"/>
-        <g class="island-bob">
-          <path class="sand" d="M92 322 C150 272 370 272 428 322 C380 348 140 348 92 322Z"/>
-          <path class="sand-top" d="M140 308 C196 278 324 278 380 308 C330 328 190 328 140 308Z"/>
-          <path class="palm-trunk" d="M262 300 C258 244 268 196 292 158" fill="none"/>
-          <g class="palm-fronds">
-            <path d="M292 158 C252 122 206 116 168 136 C208 138 252 150 292 168Z"/>
-            <path d="M292 158 C276 112 244 88 204 82 C238 104 268 132 288 164Z"/>
-            <path d="M292 158 C300 110 328 84 366 76 C336 102 312 132 298 164Z"/>
-            <path d="M292 158 C330 124 378 118 414 140 C372 140 328 152 296 168Z"/>
-            <path d="M292 158 C292 118 306 92 332 74 C318 106 306 136 298 162Z"/>
-          </g>
-          <circle class="coconut" cx="282" cy="166" r="10"/>
-          <circle class="coconut" cx="302" cy="168" r="9"/>
-          <g class="isle-sprout">
-            <path d="M196 306 V282" fill="none"/>
-            <path class="leaf-l" d="M196 288 C182 288 174 278 174 266 C186 266 196 275 196 288Z"/>
-            <path class="leaf-r" d="M196 284 C196 271 204 263 216 262 C216 274 208 284 196 284Z"/>
-          </g>
-          <g class="grass">
-            <path d="M330 306 q3-16 10-22 M340 308 q-1-15 5-24 M322 308 q-4-13-12-18"/>
-            <path d="M150 312 q3-13 9-18 M160 314 q0-12 5-19"/>
-          </g>
-        </g>
-        <path class="wave-line-svg w1" d="M40 352 q22-12 44 0 t44 0 t44 0"/>
-        <path class="wave-line-svg w2" d="M330 366 q22-12 44 0 t44 0 t44 0"/>
-      </svg>
-      <div class="visual-note">Illustrator</div>
+    <div class="main-visual" role="img" aria-label="メインイラスト">
+      <span class="main-visual-label">MAIN VISUAL</span>
     </div>
+    <div class="visual-note">Illustrator</div>
     <div class="hero-logo">
       <div class="name"><span class="name-center">やししま<span class="maru">。</span></span></div>
       <div class="sub">OFFICIAL WEBSITE</div>
